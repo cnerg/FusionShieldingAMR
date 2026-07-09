@@ -1,0 +1,79 @@
+<?xml version='1.0' encoding='utf-8'?>
+<model>
+  <materials>
+    <material id="1" name="Tungsten">
+      <density value="19.35" units="g/cm3"/>
+      <nuclide name="W180" ao="0.0012"/>
+      <nuclide name="W182" ao="0.265"/>
+      <nuclide name="W183" ao="0.1431"/>
+      <nuclide name="W184" ao="0.3064"/>
+      <nuclide name="W186" ao="0.2843"/>
+    </material>
+    <material id="2" name="RAFM">
+      <density value="7.8" units="g/cm3"/>
+      <nuclide name="Fe54" wo="0.050527746093226356"/>
+      <nuclide name="Fe56" wo="0.822518682577084"/>
+      <nuclide name="Fe57" wo="0.019335299092387997"/>
+      <nuclide name="Fe58" wo="0.0026182722373017265"/>
+      <nuclide name="Cr50" wo="0.003756317960446482"/>
+      <nuclide name="Cr52" wo="0.07532942611621131"/>
+      <nuclide name="Cr53" wo="0.008706228136807666"/>
+      <nuclide name="Cr54" wo="0.0022080277865345528"/>
+      <nuclide name="W180" wo="1.7618632970892222e-05"/>
+      <nuclide name="W182" wo="0.003934057421443099"/>
+      <nuclide name="W183" wo="0.002136090379267038"/>
+      <nuclide name="W184" wo="0.004598728813107465"/>
+      <nuclide name="W186" wo="0.004313504753211506"/>
+    </material>
+    <material id="3" name="PbLi">
+      <density value="9.806" units="g/cm3"/>
+      <nuclide name="Pb204" ao="1.162"/>
+      <nuclide name="Pb206" ao="20.003"/>
+      <nuclide name="Pb207" ao="18.343"/>
+      <nuclide name="Pb208" ao="43.492000000000004"/>
+      <nuclide name="Li6" ao="15.3"/>
+      <nuclide name="Li7" ao="1.6999999999999997"/>
+    </material>
+  </materials>
+  <geometry>
+    <cell id="1" name="plasma_cell" material="void" region="-1" universe="2"/>
+    <cell id="2" name="sol" material="void" region="-2 1" universe="2"/>
+    <cell id="3" name="FW" material="2" region="-3 2" universe="2"/>
+    <cell id="4" name="Breeder" material="3" region="-4 3" universe="2"/>
+    <cell id="5" name="shield" material="1" region="-5 4" universe="2"/>
+    <cell id="6" name="vac_cell" material="void" region="-6 5" universe="2"/>
+    <surface id="1" type="z-torus" coeffs="0.0 0.0 0.0 800 100 100"/>
+    <surface id="2" type="z-torus" coeffs="0.0 0.0 0.0 800 105 105"/>
+    <surface id="3" type="z-torus" coeffs="0.0 0.0 0.0 800 109 109"/>
+    <surface id="4" type="z-torus" coeffs="0.0 0.0 0.0 800 129 129"/>
+    <surface id="5" type="z-torus" coeffs="0.0 0.0 0.0 800 149 149"/>
+    <surface id="6" type="sphere" boundary="vacuum" coeffs="0.0 0.0 0.0 2700.6688060552706"/>
+  </geometry>
+  <settings>
+    <run_mode>fixed source</run_mode>
+    <particles>200000</particles>
+    <batches>10</batches>
+    <inactive>10</inactive>
+    <source type="independent" strength="1.0" particle="neutron">
+      <space type="cylindrical">
+        <r type="uniform" parameters="799 801"/>
+        <phi type="uniform" parameters="0.0 6.283185307179586"/>
+        <z type="uniform" parameters="-1 1"/>
+      </space>
+    </source>
+  </settings>
+  <tallies>
+    <mesh id="1">
+      <dimension>400 400 120</dimension>
+      <lower_left>-1000 -1000 -300</lower_left>
+      <upper_right>1000 1000 300.0</upper_right>
+    </mesh>
+    <filter id="1" type="meshsurface">
+      <bins>1</bins>
+    </filter>
+    <tally id="1" name="flux">
+      <filters>1</filters>
+      <scores>current</scores>
+    </tally>
+  </tallies>
+</model>
